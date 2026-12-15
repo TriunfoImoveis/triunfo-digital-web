@@ -15,6 +15,7 @@ import theme from '../../../styles/theme';
 import { LogonInfo, FormContent, Input } from './styles';
 import { FoneMask, money } from '../../../utils/masked';
 import { unMaked, currency } from '../../../utils/unMasked';
+import { profileSchema, passwordFields } from './profileForm';
 
 interface FormData {
   email?: string;
@@ -36,36 +37,19 @@ const UserUpdate: React.FC = () => {
     try {
       formProfileRef.current?.setErrors({});
       setLoading(true);
-      const schema = Yup.object().shape({
-        email: Yup.string().email('Digite um e-mail válido'),
-        oldPassword: Yup.string(),
-        newPassword: Yup.string().when('oldPassword', {
-          is: val => !!val.length,
-          then: Yup.string().required('Campo obrigatório'),
-          otherwise: Yup.string(),
-        }),
-        confirmNewPassword: Yup.string()
-          .when('oldPassword', {
-            is: val => !!val.length,
-            then: Yup.string().required('Campo obrigatório'),
-            otherwise: Yup.string(),
-          })
-          .oneOf([Yup.ref('newPassword'), undefined], 'Senhas não conferem'),
-      }).notRequired();
+      const schema = profileSchema(userAuth.email);
 
       await schema.validate(data, {
         abortEarly: false,
       });
 
-      const { email, oldPassword, newPassword, confirmNewPassword, phone, goal, creci } = data;
+      const { email, phone, goal, creci } = data;
       const formData = {
         email,
         phone: phone && unMaked(phone),
         goal: goal && currency(goal),
         creci,
-        ...(oldPassword
-          ? { password: newPassword, password_confirmation: confirmNewPassword }
-          : {}),
+        ...passwordFields(data),
       };
       const response = await api.put(`/users/${userAuth.id}`, formData, {
         headers: {
