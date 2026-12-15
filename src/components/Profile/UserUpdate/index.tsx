@@ -8,6 +8,7 @@ import Loader from 'react-loader-spinner';
 import { useAuth } from '../../../context/AuthContext';
 import api from '../../../services/api';
 import getValidationErros from '../../../utils/getValidationErros';
+import { getErrorMessage } from '../../../utils/getErrorMessage';
 import InputForm from '../../Input';
 import { Sync } from '../../../assets/images';
 import theme from '../../../styles/theme';
@@ -48,7 +49,7 @@ const UserUpdate: React.FC = () => {
         email,
         phone: phone && unMaked(phone),
         goal: goal && currency(goal),
-        creci,
+        creci: creci || undefined,
         ...passwordFields(data),
       };
       const response = await api.put(`/users/${userAuth.id}`, formData, {
@@ -64,9 +65,8 @@ const UserUpdate: React.FC = () => {
         const erros = getValidationErros(err);
         formProfileRef.current?.setErrors(erros);
       }
-      toast.error('Erro ao atualizar');
+      toast.error(getErrorMessage(err, 'Erro ao atualizar'));
       setLoading(false);
-      toast.error(err);
     }
   };
 
