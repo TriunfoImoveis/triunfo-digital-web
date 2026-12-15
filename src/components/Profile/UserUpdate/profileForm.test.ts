@@ -63,6 +63,20 @@ describe('profile form', () => {
     });
   });
 
+  it.each(['curta', 'senha-longa-demais'])(
+    'rejects a new password outside 6 to 15 characters (%s)',
+    async newPassword => {
+      const data = {
+        ...form,
+        oldPassword: 'atual1',
+        newPassword,
+        confirmNewPassword: newPassword,
+      };
+
+      expect(await errorFields(data)).toEqual(['newPassword']);
+    },
+  );
+
   it('rejects a confirmation that does not match', async () => {
     const data = {
       ...form,

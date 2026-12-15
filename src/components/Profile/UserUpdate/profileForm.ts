@@ -16,7 +16,10 @@ export const profileSchema = (currentEmail: string) =>
       then: Yup.string().required('Informe a senha atual'),
       otherwise: Yup.string(),
     }),
-    newPassword: Yup.string(),
+    newPassword: Yup.string().matches(
+      /^(.{6,15})?$/,
+      'A senha deve ter entre 6 e 15 caracteres',
+    ),
     confirmNewPassword: Yup.string()
       .when('newPassword', {
         is: (newPassword?: string) => !!newPassword,
