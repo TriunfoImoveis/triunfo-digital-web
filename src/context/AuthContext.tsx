@@ -1,6 +1,13 @@
-import React, { createContext, useCallback, useContext, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from 'react';
 import { isExpired } from 'react-jwt';
-import api from '../services/api';
+import { toast } from 'react-toastify';
+import api, { onSessionExpired } from '../services/api';
 
 interface UserAuth {
   id: string;
@@ -85,9 +92,17 @@ const AuthProvider: React.FC = ({ children }) => {
   const signOut = useCallback(() => {
     localStorage.removeItem('@TriunfoDigital:token');
     localStorage.removeItem('@TriunfoDigital:user');
+    delete api.defaults.headers.authorization;
 
     setData({} as AuthState);
   }, []);
+
+  useEffect(() => {
+    onSessionExpired(() => {
+      signOut();
+      toast.error('Sua sessão terminou. Entre novamente.');
+    });
+  }, [signOut]);
 
   const upadatedUser = useCallback(
     (user: UserAuth) => {
