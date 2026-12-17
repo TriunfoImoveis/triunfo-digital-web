@@ -1,5 +1,5 @@
 import React from 'react';
-import { act, render, wait } from '@testing-library/react';
+import { act, render } from '@testing-library/react';
 import { toast } from 'react-toastify';
 
 import api from '../services/api';
@@ -46,21 +46,30 @@ const request = async (headers?: object) => {
 describe('when the API refuses the session', () => {
   let toastError: jest.SpyInstance;
 
+  const { adapter } = api.defaults;
+
   beforeEach(() => {
     localStorage.clear();
     delete api.defaults.headers.authorization;
     toastError = jest.spyOn(toast, 'error').mockImplementation(() => 1);
   });
 
-  afterEach(() => toastError.mockRestore());
+  afterEach(() => {
+    api.defaults.adapter = adapter;
+    toastError.mockRestore();
+  });
 
   it('sends the user back to login, with one message', async () => {
     const screen = renderLoggedIn();
     rejectWith(401);
 
-    await Promise.all([request(), request()]);
+    await act(async () => {
+      await Promise.all(
+        [1, 2].map(() => api.get('/sale').catch(error => error)),
+      );
+    });
 
-    await wait(() => screen.getByText('deslogado'));
+    screen.getByText('deslogado');
     expect(localStorage.getItem('@TriunfoDigital:token')).toBeNull();
     expect(localStorage.getItem('@TriunfoDigital:user')).toBeNull();
     expect(api.defaults.headers.authorization).toBeUndefined();
