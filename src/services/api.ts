@@ -10,8 +10,8 @@ export const onSessionExpired = (handler: () => void): void => {
   sessionExpiredHandler = handler;
 };
 
-// Registrado aqui, e não num efeito, para valer também nas requisições
-// feitas enquanto a primeira tela ainda está montando.
+// Registrado aqui, e não num efeito: o axios fixa os interceptors quando a
+// requisição sai, e as primeiras saem antes dos efeitos do AuthProvider.
 api.interceptors.response.use(undefined, error => {
   const sent = error.config?.headers?.authorization;
 
