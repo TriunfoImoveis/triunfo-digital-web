@@ -1,5 +1,5 @@
 import React from 'react';
-import { Switch } from 'react-router-dom';
+import { Redirect, Switch } from 'react-router-dom';
 
 import Route from './Routes';
 
@@ -51,6 +51,7 @@ import UpdateProfession from '../pages/ADM/UpdateProfession';
 import ListClients from '../pages/ADM/ListClients';
 import NewClients from '../pages/ADM/NewClients';
 import UpdateClients from '../pages/ADM/UpdateClients';
+import { isFinanceEnabled } from '../config/features';
 
 const Routes: React.FC = () => (
   <Switch>
@@ -113,6 +114,7 @@ const Routes: React.FC = () => (
     <Route path="/recuperar-senha" component={ForgotPassword} />
     <Route path="/password/reset/:id" component={ResetPassword} />
 
+    {!isFinanceEnabled() && <Redirect from="/financeiro" to="/menu" />}
     <Route path="/financeiro/menu" component={MenuFinances} isPrivate />
     <Route
       path="/financeiro/dashboard"

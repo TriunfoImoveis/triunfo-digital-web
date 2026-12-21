@@ -13,6 +13,7 @@ import UserFinances from '../../components/Profile/UserFinances';
 import UserListSales from '../../components/Profile/UserListSales';
 
 import { Container, Content, TabWrapper } from './styles';
+import { isFinanceEnabled } from '../../config/features';
 
 interface IUserSales {
   id: string;
@@ -92,9 +93,11 @@ const Perfil: React.FC = () => {
             <TabBootstrap eventKey="profile" title="Dados Pessoais">
               <UserUpdate />
             </TabBootstrap>
-            <TabBootstrap eventKey="finances" title="Financeiro">
-              <UserFinances />
-            </TabBootstrap>
+            {isFinanceEnabled() && (
+              <TabBootstrap eventKey="finances" title="Financeiro">
+                <UserFinances />
+              </TabBootstrap>
+            )}
             <TabBootstrap eventKey="sales-new" title="Vendas (NOVO)">
               <UserListSales sales={userSales} />
             </TabBootstrap>

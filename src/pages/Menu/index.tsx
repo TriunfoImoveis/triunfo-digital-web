@@ -17,6 +17,7 @@ import {
   OptionsContainer,
   Option,
 } from './styles';
+import { isFinanceEnabled } from '../../config/features';
 // import Notifications from '../../components/Notifications';
 
 const Menu: React.FC = () => {
@@ -68,10 +69,12 @@ const Menu: React.FC = () => {
                 <DashboardIcon />
                 <span>Dashboard</span>
               </Option>
-              <Option to="/financeiro/menu">
-                <FinancesIcons />
-                <span>Financeiro</span>
-              </Option>
+              {isFinanceEnabled() && (
+                <Option to="/financeiro/menu">
+                  <FinancesIcons />
+                  <span>Financeiro</span>
+                </Option>
+              )}
               <Option to="/perfil">
                 <Perfil />
                 <span>Perfil</span>
