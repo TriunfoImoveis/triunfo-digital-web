@@ -17,6 +17,8 @@ import ListBuilders from '../pages/ADM/ListBuilders';
 import NewColab from '../pages/ADM/NewColab';
 import DatailSale from '../components/DetailsSale';
 import ReportSale from '../pages/ADM/ReportSale';
+import { isFullAccessAdmin } from '../pages/ADM/ReportSale/utils';
+import { useAuth } from '../context/AuthContext';
 import NewBuilders from '../pages/ADM/NewBuilder';
 import Perfil from '../pages/Perfil';
 import RankingCapture from '../pages/RankingCapture';
@@ -52,6 +54,16 @@ import ListClients from '../pages/ADM/ListClients';
 import NewClients from '../pages/ADM/NewClients';
 import UpdateClients from '../pages/ADM/UpdateClients';
 import { isFinanceEnabled } from '../config/features';
+
+// Só Gerente e Presidente abrem o relatório; os demais voltam ao menu.
+const ReportSaleGuard: React.FC = () => {
+  const { userAuth } = useAuth();
+
+  if (!isFullAccessAdmin(userAuth.office.name)) {
+    return <Redirect to="/menu" />;
+  }
+  return <ReportSale />;
+};
 
 const Routes: React.FC = () => (
   <Switch>
@@ -92,7 +104,7 @@ const Routes: React.FC = () => (
       component={NewSubisidiaries}
       isPrivate
     />
-    <Route path="/adm/relatorio-vendas" component={ReportSale} isPrivate />
+    <Route path="/adm/relatorio-vendas" component={ReportSaleGuard} isPrivate />
     <Route path="/adm/lista-filiais" component={ListSubsidiaries} isPrivate />
     <Route path="/adm/config-menu" component={ConfigMenu} isPrivate />
     <Route path="/adm/lista-bairros" component={ListNeighbohood} isPrivate />

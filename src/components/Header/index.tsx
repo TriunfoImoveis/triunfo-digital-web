@@ -21,6 +21,7 @@ import MenuResponsive from '../MenuResponsive';
 import { Container, NavBarContainer, NavItemContent } from './styles';
 import LogoutModal from '../ReactModal/LogoutModal';
 import { BsGear } from 'react-icons/bs';
+import { isFullAccessAdmin } from '../../pages/ADM/ReportSale/utils';
 
 interface IHeaderProps {
   type?: string;
@@ -74,10 +75,6 @@ const Header: React.FC<IHeaderProps> = ({ type = 'realtor' }) => {
                     <Link to="/adm/lista-construtoras">Construtoras</Link>
                   </NavItemContent>
                   <NavItemContent>
-                    <HiDocumentReport  size={30} />
-                    <a href="/adm/relatorio-vendas">Relatórios</a>
-                  </NavItemContent>
-                  <NavItemContent>
                     <IoIosLogOut size={30} color="#fff" />
                     <button type="button" onClick={toggleLogoutModal}>
                       Sair
@@ -94,10 +91,12 @@ const Header: React.FC<IHeaderProps> = ({ type = 'realtor' }) => {
                     <Collaborators />
                     <Link to="/adm/lista-colaboradores">RH</Link>
                   </NavItemContent>
-                  <NavItemContent>
-                    <HiDocumentReport  size={30} />
-                    <a href="/adm/relatorio-vendas">Relatórios</a>
-                  </NavItemContent>
+                  {isFullAccessAdmin(userAuth.office.name) && (
+                    <NavItemContent>
+                      <HiDocumentReport  size={30} />
+                      <a href="/adm/relatorio-vendas">Relatórios</a>
+                    </NavItemContent>
+                  )}
                   <NavItemContent>
                     <BsGear size={30} />
                     <a href="/adm/config-menu">Configurações</a>
