@@ -9,6 +9,7 @@ import InputDisable from '../../InputDisabled';
 import { PaymentInstallments, Plot, AddButton, AlertDanger } from '../styles';
 import { useHistory } from 'react-router-dom';
 import toCents from '../../../utils/toCents';
+import { isFinanceEnabled } from '../../../config/features';
 
 interface IInstamentsProps {
   installments: Array<IInstallments>;
@@ -149,13 +150,15 @@ const Installments: React.FC<IInstamentsProps> = ({
                     status={installment.status}
                   />
 
-                  <AddButton 
-                    type="button"
-                    className="valid"
-                    onClick={() => navigate.push(`/financeiro/calculadora/${installment.id}`)}
-                  >
-                    <FaCalculator size={20} color="#FCF9F9" />
-                  </AddButton>
+                  {isFinanceEnabled() && (
+                    <AddButton 
+                      type="button"
+                      className="valid"
+                      onClick={() => navigate.push(`/financeiro/calculadora/${installment.id}`)}
+                    >
+                      <FaCalculator size={20} color="#FCF9F9" />
+                    </AddButton>
+                  )}
                 </Plot>
               ))
             ) : (
