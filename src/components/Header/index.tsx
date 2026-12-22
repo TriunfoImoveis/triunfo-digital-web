@@ -74,12 +74,6 @@ const Header: React.FC<IHeaderProps> = ({ type = 'realtor' }) => {
                     <Builders />
                     <Link to="/adm/lista-construtoras">Construtoras</Link>
                   </NavItemContent>
-                  {isFullAccessAdmin(userAuth.office.name) && (
-                    <NavItemContent>
-                      <HiDocumentReport  size={30} />
-                      <a href="/adm/relatorio-vendas">Relatórios</a>
-                    </NavItemContent>
-                  )}
                   <NavItemContent>
                     <IoIosLogOut size={30} color="#fff" />
                     <button type="button" onClick={toggleLogoutModal}>
