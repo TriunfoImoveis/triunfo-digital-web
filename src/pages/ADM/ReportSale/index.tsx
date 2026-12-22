@@ -316,12 +316,14 @@ const ReportSale: React.FC = () => {
                   ))}
                 </select>
               </FiltersBottonItems>
-              <FiltersBottonItems>
-                <span>Baixar relatório</span>
-                <button type="button" onClick={toogleCreateReportModal}>
-                  <AiOutlineDownload size={30} color='#BAA05C' />
-                </button>
-              </FiltersBottonItems>
+              {isFullAcess && (
+                <FiltersBottonItems>
+                  <span>Baixar relatório</span>
+                  <button type="button" onClick={toogleCreateReportModal}>
+                    <AiOutlineDownload size={30} color='#BAA05C' />
+                  </button>
+                </FiltersBottonItems>
+              )}
             </FilterButtonGroup>
           </FiltersBotton>
         </FiltersContainer>
