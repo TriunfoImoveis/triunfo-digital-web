@@ -54,21 +54,30 @@ import ListClients from '../pages/ADM/ListClients';
 import NewClients from '../pages/ADM/NewClients';
 import UpdateClients from '../pages/ADM/UpdateClients';
 import { isFinanceEnabled } from '../config/features';
+import { canRegisterSale } from '../config/permissions';
 
-// Só Gerente e Presidente abrem o relatório; os demais voltam ao menu.
-const ReportSaleGuard: React.FC = () => {
+// Quem não tem o cargo volta ao menu, mesmo digitando o endereço.
+const onlyFor = (
+  allowed: (office: string) => boolean,
+  Component: React.ComponentType,
+): React.FC => () => {
   const { userAuth } = useAuth();
 
-  if (!isFullAccessAdmin(userAuth.office.name)) {
+  if (!allowed(userAuth.office.name)) {
     return <Redirect to="/menu" />;
   }
-  return <ReportSale />;
+  return <Component />;
 };
+
+const ReportSaleGuard = onlyFor(isFullAccessAdmin, ReportSale);
+const ActionGuard = onlyFor(canRegisterSale, Action);
+const RegisterSaleNewGuard = onlyFor(canRegisterSale, RegisterSaleNew);
+const RegisterSaleUsedGuard = onlyFor(canRegisterSale, RegisterSaleUsed);
 
 const Routes: React.FC = () => (
   <Switch>
     <Route path="/" exact component={SignIn} />
-    <Route path="/actions" component={Action} isPrivate />
+    <Route path="/actions" component={ActionGuard} isPrivate />
     <Route path="/menu" component={Menu} isPrivate />
     <Route path="/perfil" component={Perfil} isPrivate />
     <Route path="/ranking" component={Ranking} isPrivate />
@@ -79,8 +88,8 @@ const Routes: React.FC = () => (
       component={RankingCaptivators}
       isPrivate
     />
-    <Route path="/vendas-novo" component={RegisterSaleNew} isPrivate />
-    <Route path="/vendas-usado" component={RegisterSaleUsed} isPrivate />
+    <Route path="/vendas-novo" component={RegisterSaleNewGuard} isPrivate />
+    <Route path="/vendas-usado" component={RegisterSaleUsedGuard} isPrivate />
     <Route path="/adm/lista-vendas" component={ListSale} isPrivate />
     <Route path="/adm/lista-corretores" component={ListRealtors} isPrivate />
     <Route path="/adm/lista-colaboradores" component={ListColab} isPrivate />

@@ -84,11 +84,6 @@ const Menu: React.FC = () => {
 
           {userAuth.office.name === 'Corretor' ? (
             <>
-              <Option to="/actions">
-                <RegisterSellIcon />
-                <span>Cadastar Vendas</span>
-              </Option>
-              
               <Option to="/ranking">
                 <RankingIcon />
                 <span>Ranking de Vendas</span>
@@ -109,11 +104,6 @@ const Menu: React.FC = () => {
           ) : null}
           {userAuth.office.name === 'Coordenador' ? (
             <>
-              <Option to="/actions">
-                <RegisterSellIcon />
-                <span>Cadastar Vendas</span>
-              </Option>
-              
               <Option to="/ranking">
                 <RankingIcon />
                 <span>Ranking de Vendas</span>
@@ -142,10 +132,6 @@ const Menu: React.FC = () => {
                 <AdmLogo />
                 <span>Painel Administrativo</span>
               </Option>
-              <Option to="/actions">
-                <RegisterSellIcon />
-                <span>Cadastar Vendas</span>
-              </Option>
               <Option to="/ranking">
                 <RankingIcon />
                 <span>Ranking de Vendas</span>
@@ -170,6 +156,10 @@ const Menu: React.FC = () => {
           ) : null}
           {userAuth.office.name === 'Administrador' && (
             <>
+              <Option to="/actions">
+                <RegisterSellIcon />
+                <span>Cadastar Vendas</span>
+              </Option>
               <Option to="/adm/lista-corretores">
                 <Perfil />
                 <span>Corretores</span>
