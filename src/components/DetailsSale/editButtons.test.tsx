@@ -25,7 +25,10 @@ const screens: Array<[string, () => React.ReactElement]> = [
     'Subsidiary',
     () => <Subsidiary subsbisiary={{ id: '1', name: 'Filial' }} />,
   ],
-  ['Builder', () => <Builder status="NAO_VALIDADO" builder={{} as any} />],
+  [
+    'Builder',
+    () => <Builder status="NAO_VALIDADO" builder={{} as any} uf="PE" />,
+  ],
   ['StatusSale', () => <StatusSale statusSale="NAO_VALIDADO" />],
 ];
 
