@@ -19,6 +19,7 @@ import { valiateDate } from '../../../utils/validateDate';
 import { DateYMD, unMaked } from '../../../utils/unMasked';
 
 import theme from '../../../styles/theme';
+import { useCanRegisterSale } from '../../../hooks/useCanRegisterSale';
 
 
 interface IOrigin {
@@ -68,6 +69,7 @@ const ClientBuyer: React.FC<IPropertyProps> = ({ clientBuyer, status }) => {
   const [selectedOriginId, setSelectedOriginId] = useState(clientBuyer.origin?.id || '');
   const [selectedCivilStatus, setSelectedCivilStatus] = useState(clientBuyer.civil_status || '');
   const [selectedGender, setSelectedGender] = useState(clientBuyer.gender || '');
+  const canEdit = useCanRegisterSale();
   const formRef = useRef<FormHandles>(null);
   const history = useHistory();
   const { id } = useParams<Params>();
@@ -195,7 +197,7 @@ const ClientBuyer: React.FC<IPropertyProps> = ({ clientBuyer, status }) => {
         <fieldset className="login">
           <Legend>
             <legend>CLIENTE</legend>
-            {status !== 'CAIU' ? (
+            {status !== 'CAIU' && canEdit ? (
               <button type="button" onClick={() => setEdit(!edit)}>
                 <BiEditAlt size={20} color={theme.colors.primary} />
                 <span>editar</span>

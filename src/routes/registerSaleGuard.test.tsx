@@ -22,6 +22,9 @@ jest.mock('../context/AuthContext', () => ({
 }));
 jest.mock('../pages/Action', () => () => <div>Tela de ações</div>);
 jest.mock('../pages/RegisterSale/New', () => () => <div>Venda de novo</div>);
+jest.mock('../pages/ADM/ListClients', () => () => <div>Lista de clientes</div>);
+jest.mock('../pages/ADM/NewClients', () => () => <div>Novo cliente</div>);
+jest.mock('../pages/ADM/UpdateClients', () => () => <div>Editar cliente</div>);
 jest.mock('../pages/RegisterSale/Used', () => () => <div>Venda de usado</div>);
 
 const open = (as: string, path: string) => {
@@ -48,6 +51,9 @@ const PAGES = [
   ['/actions', 'Tela de ações'],
   ['/vendas-novo', 'Venda de novo'],
   ['/vendas-usado', 'Venda de usado'],
+  ['/adm/config/clientes', 'Lista de clientes'],
+  ['/adm/config/novo-cliente', 'Novo cliente'],
+  ['/adm/clientes/1', 'Editar cliente'],
 ];
 
 describe.each(PAGES)('register sale page %s', (path, text) => {

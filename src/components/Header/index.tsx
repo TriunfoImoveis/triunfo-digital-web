@@ -21,6 +21,7 @@ import MenuResponsive from '../MenuResponsive';
 import { Container, NavBarContainer, NavItemContent } from './styles';
 import LogoutModal from '../ReactModal/LogoutModal';
 import { BsGear } from 'react-icons/bs';
+import { canRegisterSale } from '../../config/permissions';
 import { isFullAccessAdmin } from '../../pages/ADM/ReportSale/utils';
 
 interface IHeaderProps {
@@ -125,10 +126,12 @@ const Header: React.FC<IHeaderProps> = ({ type = 'realtor' }) => {
             <RankingIcon />
             <Link to="/ranking">Ranking</Link>
           </NavItemContent> */}
-          <NavItemContent>
-            <RegisterSellIcon />
-            <a href="/actions">Vendas</a>
-          </NavItemContent>
+          {canRegisterSale(userAuth.office.name) && (
+            <NavItemContent>
+              <RegisterSellIcon />
+              <a href="/actions">Vendas</a>
+            </NavItemContent>
+          )}
           <NavItemContent>
             <DashboardIcon />
             <a href="#top">Dashboard</a>

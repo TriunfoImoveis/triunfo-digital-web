@@ -18,6 +18,7 @@ import {
   Option,
 } from './styles';
 import { isFinanceEnabled } from '../../config/features';
+import { canRegisterSale } from '../../config/permissions';
 // import Notifications from '../../components/Notifications';
 
 const Menu: React.FC = () => {
@@ -45,10 +46,12 @@ const Menu: React.FC = () => {
                 <AdmLogo />
                 <span>Painel Administrativo</span>
               </Option>
-              <Option to="/actions">
-                <RegisterSellIcon />
-                <span>Cadastar Vendas</span>
-              </Option>
+              {canRegisterSale(userAuth.office.name) && (
+                <Option to="/actions">
+                  <RegisterSellIcon />
+                  <span>Cadastar Vendas</span>
+                </Option>
+              )}
               <Option to="/ranking">
                 <RankingIcon />
                 <span>Ranking de Vendas</span>
@@ -156,10 +159,12 @@ const Menu: React.FC = () => {
           ) : null}
           {userAuth.office.name === 'Administrador' && (
             <>
-              <Option to="/actions">
-                <RegisterSellIcon />
-                <span>Cadastar Vendas</span>
-              </Option>
+              {canRegisterSale(userAuth.office.name) && (
+                <Option to="/actions">
+                  <RegisterSellIcon />
+                  <span>Cadastar Vendas</span>
+                </Option>
+              )}
               <Option to="/adm/lista-corretores">
                 <Perfil />
                 <span>Corretores</span>

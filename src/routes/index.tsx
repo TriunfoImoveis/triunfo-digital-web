@@ -73,6 +73,9 @@ const ReportSaleGuard = onlyFor(isFullAccessAdmin, ReportSale);
 const ActionGuard = onlyFor(canRegisterSale, Action);
 const RegisterSaleNewGuard = onlyFor(canRegisterSale, RegisterSaleNew);
 const RegisterSaleUsedGuard = onlyFor(canRegisterSale, RegisterSaleUsed);
+const ListClientsGuard = onlyFor(canRegisterSale, ListClients);
+const NewClientsGuard = onlyFor(canRegisterSale, NewClients);
+const UpdateClientsGuard = onlyFor(canRegisterSale, UpdateClients);
 
 const Routes: React.FC = () => (
   <Switch>
@@ -129,9 +132,9 @@ const Routes: React.FC = () => (
       isPrivate
     />
     <Route path="/adm/profissoes/:id" component={UpdateProfession} isPrivate />
-    <Route path="/adm/config/clientes" component={ListClients} isPrivate />
-    <Route path="/adm/config/novo-cliente" component={NewClients} isPrivate />
-    <Route path="/adm/clientes/:id" component={UpdateClients} isPrivate />
+    <Route path="/adm/config/clientes" component={ListClientsGuard} isPrivate />
+    <Route path="/adm/config/novo-cliente" component={NewClientsGuard} isPrivate />
+    <Route path="/adm/clientes/:id" component={UpdateClientsGuard} isPrivate />
     <Route path="/recuperar-senha" component={ForgotPassword} />
     <Route path="/password/reset/:id" component={ResetPassword} />
 

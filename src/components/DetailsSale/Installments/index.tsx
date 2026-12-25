@@ -10,6 +10,7 @@ import { PaymentInstallments, Plot, AddButton, AlertDanger } from '../styles';
 import { useHistory } from 'react-router-dom';
 import toCents from '../../../utils/toCents';
 import { isFinanceEnabled } from '../../../config/features';
+import { canRegisterSale } from '../../../config/permissions';
 
 interface IInstamentsProps {
   installments: Array<IInstallments>;
@@ -46,7 +47,7 @@ const Installments: React.FC<IInstamentsProps> = ({
     <>
     {installments.length && isDisponible ? (
       <PaymentInstallments>
-        {userAuth.office.name !== 'Diretor' ? (
+        {canRegisterSale(userAuth.office.name) ? (
           <>
             <span>Parcelas Vencidas</span>
             {installmentsUnsuccessful.length > 0 ? (

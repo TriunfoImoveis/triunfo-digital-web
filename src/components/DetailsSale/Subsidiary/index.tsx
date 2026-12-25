@@ -13,6 +13,7 @@ import api from '../../../services/api';
 import getValidationErros from '../../../utils/getValidationErros';
 
 import theme from '../../../styles/theme';
+import { useCanRegisterSale } from '../../../hooks/useCanRegisterSale';
 
 interface Subsidiary {
   id: string;
@@ -36,6 +37,7 @@ const SubsidiarySale: React.FC<SubsidiaryProps> = ({ subsbisiary }) => {
   const [loading, setLoading] = useState(false);
   const [subsisiaries, setSubsidiary] = useState<Subsidiary[]>([]);
   const history = useHistory();
+  const canEdit = useCanRegisterSale();
   const formRef = useRef<FormHandles>(null);
   const { id } = useParams<Params>();
 
@@ -83,10 +85,12 @@ const SubsidiarySale: React.FC<SubsidiaryProps> = ({ subsbisiary }) => {
         <fieldset className="login">
           <Legend>
             <legend>STATUS DA VENDA</legend>
-            <button type="button" onClick={() => setEdit(!edit)}>
+            {canEdit && (
+              <button type="button" onClick={() => setEdit(!edit)}>
                 <BiEditAlt size={20} color={theme.colors.primary} />
                 <span>editar</span>
               </button>
+            )}
           </Legend>
           {!edit ? (
             <InputDisabled label="Filial" data={subsbisiary ? subsbisiary.name: ''} />

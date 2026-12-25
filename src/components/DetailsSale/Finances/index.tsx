@@ -43,6 +43,8 @@ import ValidInstallment from '../../ReactModal/ValidInstallment';
 import theme from '../../../styles/theme';
 import Installments from '../Installments';
 import { sortingByPlotNumber } from '../../../utils/filters';
+import { useCanRegisterSale } from '../../../hooks/useCanRegisterSale';
+import { canRegisterSale } from '../../../config/permissions';
 
 interface Origin {
   id: string;
@@ -72,6 +74,7 @@ const Finances: React.FC<IFinancesProps> = ({
   installmentPay,
   paymentType,
 }) => {
+  const canEdit = useCanRegisterSale();
   const formRef = useRef<FormHandles>(null);
 
   const [edit, setEdit] = useState(true);
@@ -267,7 +270,7 @@ const Finances: React.FC<IFinancesProps> = ({
           <fieldset className="login">
             <Legend>
               <legend>FINANÇAS</legend>
-              {status !== 'CAIU' ? (
+              {status !== 'CAIU' && canEdit ? (
                 <button type="button" onClick={() => setEdit(!edit)}>
                   <BiEditAlt size={20} color={theme.colors.primary} />
                   <span>editar</span>
@@ -451,7 +454,7 @@ const Finances: React.FC<IFinancesProps> = ({
                 </button>
               )}
 
-              {userAuth.office.name !== 'Diretor' ? (
+              {canRegisterSale(userAuth.office.name) ? (
                 <button type="button" onClick={toogleModalFallSale}>
                   <Garb />
                   <span>Caiu</span>

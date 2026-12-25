@@ -19,6 +19,7 @@ import getValidationErros from '../../../utils/getValidationErros';
 
 import theme from '../../../styles/theme';
 import InputDisabled from '../../InputDisabled';
+import { useCanRegisterSale } from '../../../hooks/useCanRegisterSale';
 
 
 interface IRealtorsProps {
@@ -68,6 +69,7 @@ const Realtors: React.FC<IRealtorsProps> = ({
   coordinator,
   directors,
 }) => {
+  const canEdit = useCanRegisterSale();
   const formRef = useRef<FormHandles>(null);
   const [edit, setEdit] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -217,7 +219,7 @@ const Realtors: React.FC<IRealtorsProps> = ({
           <fieldset className="login">
             <Legend>
               <legend>CORRETORES</legend>
-              {status !== 'CAIU' ? (
+              {status !== 'CAIU' && canEdit ? (
                 <button type="button" onClick={() => setEdit(!edit)}>
                   <BiEditAlt size={20} color={theme.colors.primary} />
                   <span>editar</span>
@@ -300,7 +302,7 @@ const Realtors: React.FC<IRealtorsProps> = ({
           <fieldset className="login">
             <Legend>
               <legend>CORRETORES</legend>
-              {status !== 'CAIU' ? (
+              {status !== 'CAIU' && canEdit ? (
                 <button type="button" onClick={() => setEdit(!edit)}>
                   <BiEditAlt size={20} color={theme.colors.primary} />
                   <span>editar</span>

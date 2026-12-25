@@ -14,6 +14,7 @@ import api from '../../../services/api';
 import getValidationErros from '../../../utils/getValidationErros';
 
 import theme from '../../../styles/theme';
+import { useCanRegisterSale } from '../../../hooks/useCanRegisterSale';
 
 
 interface StatusSaleProps {
@@ -31,6 +32,7 @@ const StatusSale: React.FC<StatusSaleProps> = ({ statusSale }) => {
   const [edit, setEdit] = useState(false);
   const [loading, setLoading] = useState(false);
   const history = useHistory();
+  const canEdit = useCanRegisterSale();
   const formRef = useRef<FormHandles>(null);
   const { id } = useParams<Params>();
 
@@ -65,7 +67,7 @@ const StatusSale: React.FC<StatusSaleProps> = ({ statusSale }) => {
         <fieldset className="login">
           <Legend>
             <legend>STATUS DA VENDA</legend>
-            {statusSale !== 'CAIU' ? (
+            {statusSale !== 'CAIU' && canEdit ? (
               <button type="button" onClick={() => setEdit(!edit)}>
                 <BiEditAlt size={20} color={theme.colors.primary} />
                 <span>editar</span>
