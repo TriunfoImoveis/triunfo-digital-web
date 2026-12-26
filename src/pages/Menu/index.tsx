@@ -17,7 +17,7 @@ import {
   OptionsContainer,
   Option,
 } from './styles';
-import { isFinanceEnabled } from '../../config/features';
+import { isDashboardEnabled, isFinanceEnabled } from '../../config/features';
 import { canRegisterSale } from '../../config/permissions';
 // import Notifications from '../../components/Notifications';
 
@@ -68,10 +68,12 @@ const Menu: React.FC = () => {
                 <RankingIcon />
                 <span>Ranking de Coordenação</span>
               </Option>
-              <Option to="/dashboard/menu">
-                <DashboardIcon />
-                <span>Dashboard</span>
-              </Option>
+              {isDashboardEnabled() && (
+                <Option to="/dashboard/menu">
+                  <DashboardIcon />
+                  <span>Dashboard</span>
+                </Option>
+              )}
               {isFinanceEnabled() && (
                 <Option to="/financeiro/menu">
                   <FinancesIcons />
@@ -95,10 +97,12 @@ const Menu: React.FC = () => {
                 <RankingIcon />
                 <span>Ranking de Captação</span>
               </Option>
-              <Option to="/dashboard/vendas">
-                <DashboardIcon />
-                <span>Dashboard</span>
-              </Option>
+              {isDashboardEnabled() && (
+                <Option to="/dashboard/vendas">
+                  <DashboardIcon />
+                  <span>Dashboard</span>
+                </Option>
+              )}
               <Option to="/perfil">
                 <Perfil />
                 <span>Perfil</span>
@@ -119,10 +123,12 @@ const Menu: React.FC = () => {
                 <RankingIcon />
                 <span>Ranking de Coordenação</span>
               </Option>
-              <Option to="/dashboard/vendas">
-                <DashboardIcon />
-                <span>Dashboard</span>
-              </Option>
+              {isDashboardEnabled() && (
+                <Option to="/dashboard/vendas">
+                  <DashboardIcon />
+                  <span>Dashboard</span>
+                </Option>
+              )}
               <Option to="/perfil">
                 <Perfil />
                 <span>Perfil</span>
@@ -147,10 +153,12 @@ const Menu: React.FC = () => {
                 <RankingIcon />
                 <span>Ranking de Coordenação</span>
               </Option>
-              <Option to="/dashboard/menu">
-                <DashboardIcon />
-                <span>Dashboard</span>
-              </Option>
+              {isDashboardEnabled() && (
+                <Option to="/dashboard/menu">
+                  <DashboardIcon />
+                  <span>Dashboard</span>
+                </Option>
+              )}
               <Option to="/perfil">
                 <Perfil />
                 <span>Perfil</span>
