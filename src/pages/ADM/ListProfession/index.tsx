@@ -19,6 +19,7 @@ import {
 import api from '../../../services/api';
 import {AxiosError} from 'axios';
 import { toast } from 'react-toastify';
+import { useCanRegisterSale } from '../../../hooks/useCanRegisterSale';
 
 interface IProfession {
   id: string;
@@ -27,6 +28,7 @@ interface IProfession {
 }
 
 const ListProfession: React.FC = () => {
+  const canEdit = useCanRegisterSale();
   const [loading, setLoading] = useState(true);
   const [professions, setProfessions] = useState<IProfession[]>([]);
 
@@ -54,9 +56,11 @@ const ListProfession: React.FC = () => {
     <AdmLayout>
       <FiltersContainer>
         <FiltersBotton>
-          <FiltersBottonItems>
-            <Link to="/adm/config/nova-profissao">Nova Profissao</Link>
-          </FiltersBottonItems>
+          {canEdit && (
+            <FiltersBottonItems>
+              <Link to="/adm/config/nova-profissao">Nova Profissao</Link>
+            </FiltersBottonItems>
+          )}
         </FiltersBotton>
       </FiltersContainer>
       <Content>
@@ -83,10 +87,12 @@ const ListProfession: React.FC = () => {
                 <div />
                 <SaleItem>{profession.name}</SaleItem>
                 <SaleItem>
-                  <Link to={`/adm/profissoes/${profession.id}`}>
-                    <BsPencil size={15} color={theme.colors.gold} />
-                    Editar
-                  </Link>
+                  {canEdit && (
+                    <Link to={`/adm/profissoes/${profession.id}`}>
+                      <BsPencil size={15} color={theme.colors.gold} />
+                      Editar
+                    </Link>
+                  )}
                 </SaleItem>
               </SaleBody>
           )}

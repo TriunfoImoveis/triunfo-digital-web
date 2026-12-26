@@ -25,6 +25,7 @@ import { states } from '../../../utils/loadOptions';
 import { unicItensArray } from '../../../utils/format';
 import { AiOutlineDownload } from 'react-icons/ai';
 import ExportReportBuilder from '../../../components/ReactModal/ExportReportBuilder';
+import { useCanRegisterSale } from '../../../hooks/useCanRegisterSale';
 
 interface ISubsidiary {
   id: string;
@@ -39,6 +40,7 @@ interface IBuilder {
   city: string;
 }
 const ListBuilders: React.FC = () => {
+  const canEdit = useCanRegisterSale();
   const [loading, setLoading] = useState(false);
   const [subsidiaries, setSubsidiaries] = useState<ISubsidiary[]>([]);
   const [selectedUf, setSelectedUf] = useState<string>('MA');
@@ -136,9 +138,11 @@ const ListBuilders: React.FC = () => {
           </FiltersBottonItems>
 
           <div style={{ display: "flex", gap: "8px"}}>
-          <FiltersBottonItems>
-            <Link to="/adm/nova-construtora">Nova Construtora</Link>
-          </FiltersBottonItems>
+          {canEdit && (
+            <FiltersBottonItems>
+              <Link to="/adm/nova-construtora">Nova Construtora</Link>
+            </FiltersBottonItems>
+          )}
           <FiltersBottonItems>
             <button type="button" onClick={toogleCreateReportModal}>
               <AiOutlineDownload size={30} color="#BAA05C" />
@@ -172,10 +176,12 @@ const ListBuilders: React.FC = () => {
                 <SaleItem>{builder.phone}</SaleItem>
                 <SaleItem>{builder.city}</SaleItem>
                 <SaleItem>
-                  <Link to={`/adm/detalhes-construtora/${builder.id}`}>
-                    <BsPencil size={15} color={theme.colors.gold} />
-                    Editar
-                  </Link>
+                  {canEdit && (
+                    <Link to={`/adm/detalhes-construtora/${builder.id}`}>
+                      <BsPencil size={15} color={theme.colors.gold} />
+                      Editar
+                    </Link>
+                  )}
                 </SaleItem>
               </SaleBody>
             ),

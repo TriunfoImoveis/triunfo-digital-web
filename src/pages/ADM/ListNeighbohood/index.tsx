@@ -19,6 +19,7 @@ import {
 import { useFetchFinances } from '../../../hooks/useFetchFinances';
 import { states } from '../../../utils/loadOptions';
 import axios from 'axios';
+import { useCanRegisterSale } from '../../../hooks/useCanRegisterSale';
 
 interface IIBGEResponse {
   id: number;
@@ -41,6 +42,7 @@ interface INeighborhoodData {
 }
 
 const ListNeighbohood: React.FC = () => {
+  const canEdit = useCanRegisterSale();
   const [params, setParams] = useState<Params>({});
   const [selectedUF, setSelectedUF] = useState('');
   const [cities, setCities] = useState<{name: string}[]>([]);
@@ -92,9 +94,11 @@ const ListNeighbohood: React.FC = () => {
               ))}
             </select>
           </FiltersBottonItems>
-          <FiltersBottonItems>
-            <Link to="/adm/novo-bairro">Novo Bairro</Link>
-          </FiltersBottonItems>
+          {canEdit && (
+            <FiltersBottonItems>
+              <Link to="/adm/novo-bairro">Novo Bairro</Link>
+            </FiltersBottonItems>
+          )}
         </FiltersBotton>
       </FiltersContainer>
       <Content>
@@ -119,10 +123,12 @@ const ListNeighbohood: React.FC = () => {
               <SaleItem>{states[neighborhood.uf]}</SaleItem>
               <SaleItem>{active[neighborhood.active.toString()]}</SaleItem>
               <SaleItem>
-                <Link to={`/adm/bairros/${neighborhood.id}`}>
-                  <BsPencil size={15} color={theme.colors.gold} />
-                  Editar
-                </Link>
+                {canEdit && (
+                  <Link to={`/adm/bairros/${neighborhood.id}`}>
+                    <BsPencil size={15} color={theme.colors.gold} />
+                    Editar
+                  </Link>
+                )}
               </SaleItem>
             </SaleBody>
           ),
