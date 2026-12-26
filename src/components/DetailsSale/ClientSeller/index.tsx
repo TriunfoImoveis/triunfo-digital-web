@@ -18,6 +18,7 @@ import getValidationErros from '../../../utils/getValidationErros';
 import { getErrorMessage } from '../../../utils/getErrorMessage';
 
 import theme from '../../../styles/theme';
+import { useCanRegisterSale } from '../../../hooks/useCanRegisterSale';
 
 interface IOrigin {
   id: string;
@@ -67,6 +68,7 @@ const ClientSeller: React.FC<IPropertyProps> = ({ clientSeller, status }) => {
   const [selectedOriginId, setSelectedOriginId] = useState(clientSeller.origin?.id || '');
   const [selectedCivilStatus, setSelectedCivilStatus] = useState(clientSeller.civil_status || '');
   const [selectedGender, setSelectedGender] = useState(clientSeller.gender || '');
+  const canEdit = useCanRegisterSale();
   const formRef = useRef<FormHandles>(null);
   const history = useHistory();
   const { id } = useParams<Params>();
@@ -194,7 +196,7 @@ const ClientSeller: React.FC<IPropertyProps> = ({ clientSeller, status }) => {
         <fieldset className="login">
           <Legend>
             <legend>VENDEDOR</legend>
-            {status !== 'CAIU' ? (
+            {status !== 'CAIU' && canEdit ? (
               <button type="button" onClick={() => setEdit(!edit)}>
                 <BiEditAlt size={20} color={theme.colors.primary} />
                 <span>editar</span>

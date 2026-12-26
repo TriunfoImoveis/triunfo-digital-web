@@ -16,6 +16,7 @@ import getValidationErros from '../../../utils/getValidationErros';
 
 import theme from '../../../styles/theme';
 import { OptionsData, states } from '../../../utils/loadOptions';
+import { useCanRegisterSale } from '../../../hooks/useCanRegisterSale';
 
 interface ICEP {
   bairro?: string
@@ -84,6 +85,7 @@ const Property: React.FC<IPropertyProps> = ({
   const [selectedUf, setSelectedUf] = useState<string>(realty.state);
   const [isFindingNeighborhood, setIsFindingNeighborhood] = useState(true);
   const [optionsNeighborhood, setOptionsNeighborhood] = useState<OptionsData[]>([]);
+  const canEdit = useCanRegisterSale();
   const formRef = useRef<FormHandles>(null);
   const history = useHistory();
   const { id } = useParams<Params>();
@@ -192,7 +194,7 @@ const Property: React.FC<IPropertyProps> = ({
         <fieldset className="login">
           <Legend>
             <legend>IMÓVEL</legend>
-            {status !== 'CAIU' ? (
+            {status !== 'CAIU' && canEdit ? (
               <button type="button" onClick={() => setEdit(!edit)}>
                 <BiEditAlt size={20} color={theme.colors.primary} />
                 <span>editar</span>

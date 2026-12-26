@@ -18,6 +18,7 @@ import { SaleData, Legend, ButtonGroup } from '../styles';
 import getValidationErros from '../../../utils/getValidationErros';
 
 import theme from '../../../styles/theme';
+import { useCanRegisterSale } from '../../../hooks/useCanRegisterSale';
 
 interface IBuilderProps {
   status: string;
@@ -42,6 +43,7 @@ interface Params {
 }
 
 const Builder: React.FC<IBuilderProps> = ({ builder, status, uf }) => {
+  const canEdit = useCanRegisterSale();
   const formRef = useRef<FormHandles>(null);
   const [edit, setEdit] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -98,7 +100,7 @@ const Builder: React.FC<IBuilderProps> = ({ builder, status, uf }) => {
         <fieldset className="login">
           <Legend>
             <legend>CONSTRUTORA</legend>
-            {status !== 'CAIU' ? (
+            {status !== 'CAIU' && canEdit ? (
               <button type="button" onClick={() => setEdit(!edit)}>
                 <BiEditAlt size={20} color={theme.colors.primary} />
                 <span>editar</span>

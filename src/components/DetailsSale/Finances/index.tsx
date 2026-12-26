@@ -11,7 +11,6 @@ import { BsCheck } from 'react-icons/bs';
 import { toast } from 'react-toastify';
 import { useHistory } from 'react-router-dom';
 
-import { useAuth } from '../../../context/AuthContext';
 import api from '../../../services/api';
 
 import { ISaleData, IInstallments, IPaymentType, IInstallmentsData } from '..';
@@ -43,6 +42,7 @@ import ValidInstallment from '../../ReactModal/ValidInstallment';
 import theme from '../../../styles/theme';
 import Installments from '../Installments';
 import { sortingByPlotNumber } from '../../../utils/filters';
+import { useCanRegisterSale } from '../../../hooks/useCanRegisterSale';
 
 interface Origin {
   id: string;
@@ -72,6 +72,7 @@ const Finances: React.FC<IFinancesProps> = ({
   installmentPay,
   paymentType,
 }) => {
+  const canEdit = useCanRegisterSale();
   const formRef = useRef<FormHandles>(null);
 
   const [edit, setEdit] = useState(true);
@@ -84,7 +85,6 @@ const Finances: React.FC<IFinancesProps> = ({
   const [modalValidInstallments, setModalValidInstallments] = useState(false);
   const [selectedInstallment, setSelectedInstalment] = useState('');
   const history = useHistory();
-  const { userAuth } = useAuth();
 
   useEffect(() => {
     const loadPaymentType = async () => {
@@ -267,7 +267,7 @@ const Finances: React.FC<IFinancesProps> = ({
           <fieldset className="login">
             <Legend>
               <legend>FINANÇAS</legend>
-              {status !== 'CAIU' ? (
+              {status !== 'CAIU' && canEdit ? (
                 <button type="button" onClick={() => setEdit(!edit)}>
                   <BiEditAlt size={20} color={theme.colors.primary} />
                   <span>editar</span>
@@ -295,16 +295,21 @@ const Finances: React.FC<IFinancesProps> = ({
                     label="Forma de Pagamento"
                     data={paymentType?.name}
                   />
-                  <div className="button-modal">
-                    <ButtonModal type="button" onClick={toogleEditInstallments}>
-                      <VscEdit size={20} color={theme.colors.primary} />
-                      <span>
-                        {installments
-                          ? 'Editar Parcelas'
-                          : 'Adicionar Parcelas'}
-                      </span>
-                    </ButtonModal>
-                  </div>
+                  {canEdit && (
+                    <div className="button-modal">
+                      <ButtonModal
+                        type="button"
+                        onClick={toogleEditInstallments}
+                      >
+                        <VscEdit size={20} color={theme.colors.primary} />
+                        <span>
+                          {installments
+                            ? 'Editar Parcelas'
+                            : 'Adicionar Parcelas'}
+                        </span>
+                      </ButtonModal>
+                    </div>
+                  )}
                 </InputGroup>
                 <InputGroup>
                   <Plot>
@@ -322,7 +327,7 @@ const Finances: React.FC<IFinancesProps> = ({
                       status={sale.payment_signal ? 'PAGO' : 'PENDENTE'}
                     />
                   </Plot>
-                  {!sale.payment_signal && (
+                  {!sale.payment_signal && canEdit && (
                     <AddButton
                       type="button"
                       className="valid"
@@ -451,14 +456,14 @@ const Finances: React.FC<IFinancesProps> = ({
                 </button>
               )}
 
-              {userAuth.office.name !== 'Diretor' ? (
+              {canEdit ? (
                 <button type="button" onClick={toogleModalFallSale}>
                   <Garb />
                   <span>Caiu</span>
                 </button>
               ) : null}
             </ButtonGroup>
-            {sale.status === 'NAO_VALIDADO' && (
+            {sale.status === 'NAO_VALIDADO' && canEdit && (
               <button
                 type="button"
                 className="submit"
