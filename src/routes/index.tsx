@@ -53,7 +53,7 @@ import UpdateProfession from '../pages/ADM/UpdateProfession';
 import ListClients from '../pages/ADM/ListClients';
 import NewClients from '../pages/ADM/NewClients';
 import UpdateClients from '../pages/ADM/UpdateClients';
-import { isFinanceEnabled } from '../config/features';
+import { isDashboardEnabled, isFinanceEnabled } from '../config/features';
 import { canRegisterSale } from '../config/permissions';
 
 // Quem não tem o cargo volta ao menu, mesmo digitando o endereço.
@@ -165,6 +165,7 @@ const Routes: React.FC = () => (
       isPrivate
     />
 
+    {!isDashboardEnabled() && <Redirect from="/dashboard" to="/menu" />}
     <Route path="/dashboard/vendas" component={DashboardVendas} isPrivate />
     <Route path="/dashboard/persona" component={DashboardPersona} isPrivate />
     <Route path="/dashboard/filial" component={DashboardSubsidiary} isPrivate />
