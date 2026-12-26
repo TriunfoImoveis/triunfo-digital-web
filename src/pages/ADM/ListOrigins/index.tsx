@@ -18,6 +18,7 @@ import {
 import { useFetchFinances } from '../../../hooks/useFetchFinances';
 import Button from '../../../components/Button';
 import UpdateOrigins from '../../../components/ReactModal/UpdateOrigin';
+import { useCanRegisterSale } from '../../../hooks/useCanRegisterSale';
 
 interface IOriginsData {
   id: string;
@@ -28,6 +29,7 @@ interface IOriginsData {
 }
 
 const ListOrigins: React.FC = () => {
+  const canEdit = useCanRegisterSale();
   const [url, setURL] = useState('/origin-sale');
   const [isOpenModal, setIsOpenModal] = useState(false);
   const { data: orgins } = useFetchFinances<IOriginsData[]>({ url });
@@ -69,9 +71,11 @@ const ListOrigins: React.FC = () => {
               <option value="active">Ativas</option>
             </select>
           </FiltersBottonItems>
-          <FiltersBottonItems>
-            <Link to="/adm/config/nova-origem">Nova Origem</Link>
-          </FiltersBottonItems>
+          {canEdit && (
+            <FiltersBottonItems>
+              <Link to="/adm/config/nova-origem">Nova Origem</Link>
+            </FiltersBottonItems>
+          )}
         </FiltersBotton>
       </FiltersContainer>
       <Content>
@@ -101,9 +105,11 @@ const ListOrigins: React.FC = () => {
                 <SaleItem>{origin.isOriginClient ? 'SIM' : 'NÃO'}</SaleItem>
                 <SaleItem>{origin.isOriginChannel ? 'SIM' : 'NÃO'}</SaleItem>
                 <SaleItem>
-                  <Button onClick={() => openModalWithOrigin(origin)}>
-                    Editar
-                  </Button>
+                  {canEdit && (
+                    <Button onClick={() => openModalWithOrigin(origin)}>
+                      Editar
+                    </Button>
+                  )}
                 </SaleItem>
               </SaleBody>
             ))

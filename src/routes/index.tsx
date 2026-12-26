@@ -76,6 +76,12 @@ const RegisterSaleUsedGuard = onlyFor(canRegisterSale, RegisterSaleUsed);
 const ListClientsGuard = onlyFor(canRegisterSale, ListClients);
 const NewClientsGuard = onlyFor(canRegisterSale, NewClients);
 const UpdateClientsGuard = onlyFor(canRegisterSale, UpdateClients);
+const NewBuildersGuard = onlyFor(canRegisterSale, NewBuilders);
+const NewNeighbohoodGuard = onlyFor(canRegisterSale, NewNeighbohood);
+const UpdateNeighbohoodGuard = onlyFor(canRegisterSale, UpdateNeighbohood);
+const NewOriginsGuard = onlyFor(canRegisterSale, NewOrigins);
+const NewProfessionGuard = onlyFor(canRegisterSale, NewProfession);
+const UpdateProfessionGuard = onlyFor(canRegisterSale, UpdateProfession);
 
 const Routes: React.FC = () => (
   <Switch>
@@ -104,10 +110,10 @@ const Routes: React.FC = () => (
       isPrivate
     />
     <Route path="/adm/detalhes-vendas/:id" component={DatailSale} isPrivate />
-    <Route path="/adm/nova-construtora" component={NewBuilders} isPrivate />
+    <Route path="/adm/nova-construtora" component={NewBuildersGuard} isPrivate />
     <Route
       path="/adm/detalhes-construtora/:id"
-      component={NewBuilders}
+      component={NewBuildersGuard}
       isPrivate
     />
     <Route path="/adm/nova-filial" component={NewSubisidiaries} isPrivate />
@@ -120,18 +126,18 @@ const Routes: React.FC = () => (
     <Route path="/adm/lista-filiais" component={ListSubsidiaries} isPrivate />
     <Route path="/adm/config-menu" component={ConfigMenu} isPrivate />
     <Route path="/adm/lista-bairros" component={ListNeighbohood} isPrivate />
-    <Route path="/adm/novo-bairro" component={NewNeighbohood} isPrivate />
-    <Route path="/adm/bairros/:id" component={UpdateNeighbohood} isPrivate />
+    <Route path="/adm/novo-bairro" component={NewNeighbohoodGuard} isPrivate />
+    <Route path="/adm/bairros/:id" component={UpdateNeighbohoodGuard} isPrivate />
 
     <Route path="/adm/config/origens" component={ListOrigins} isPrivate />
-    <Route path="/adm/config/nova-origem" component={NewOrigins} isPrivate />
+    <Route path="/adm/config/nova-origem" component={NewOriginsGuard} isPrivate />
     <Route path="/adm/config/profissoes" component={ListProfession} isPrivate />
     <Route
       path="/adm/config/nova-profissao"
-      component={NewProfession}
+      component={NewProfessionGuard}
       isPrivate
     />
-    <Route path="/adm/profissoes/:id" component={UpdateProfession} isPrivate />
+    <Route path="/adm/profissoes/:id" component={UpdateProfessionGuard} isPrivate />
     <Route path="/adm/config/clientes" component={ListClientsGuard} isPrivate />
     <Route path="/adm/config/novo-cliente" component={NewClientsGuard} isPrivate />
     <Route path="/adm/clientes/:id" component={UpdateClientsGuard} isPrivate />
