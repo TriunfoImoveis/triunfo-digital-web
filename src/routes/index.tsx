@@ -140,6 +140,9 @@ const Routes: React.FC = () => (
 
     {!isFinanceEnabled() && <Redirect from="/financeiro" to="/menu" />}
     <Route path="/financeiro/menu" component={MenuFinances} isPrivate />
+    {!isDashboardEnabled() && (
+      <Redirect from="/financeiro/dashboard" to="/financeiro/menu" />
+    )}
     <Route
       path="/financeiro/dashboard"
       component={DashboardFinances}

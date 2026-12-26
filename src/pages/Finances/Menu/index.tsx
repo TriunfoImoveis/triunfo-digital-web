@@ -5,6 +5,7 @@ import ptBR from 'date-fns/locale/pt-BR';
 import { useAuth } from '../../../context/AuthContext';
 import Header from '../../../components/Header/SimpleHeader';
 import { FinancesIcons } from '../../../assets/images';
+import { isDashboardEnabled } from '../../../config/features';
 import {
   Container,
   Content,
@@ -39,10 +40,12 @@ const Menu: React.FC = () => {
             <FinancesIcons />
             <span>Contas</span>
           </Option>
-          <Option to="/financeiro/dashboard">
-            <FinancesIcons />
-            <span>Dashboard</span>
-          </Option>
+          {isDashboardEnabled() && (
+            <Option to="/financeiro/dashboard">
+              <FinancesIcons />
+              <span>Dashboard</span>
+            </Option>
+          )}
           <Option to="/financeiro/fluxo-de-caixa">
             <FinancesIcons />
             <span>Fluxo de Caixa</span>

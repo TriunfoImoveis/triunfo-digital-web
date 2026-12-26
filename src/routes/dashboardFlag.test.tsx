@@ -6,6 +6,7 @@ import { ThemeProvider } from 'styled-components';
 import theme from '../styles/theme';
 import Menu from '../pages/Menu';
 import Header from '../components/Header';
+import MenuFinances from '../pages/Finances/Menu';
 import Routes from '.';
 
 let mockOffice = 'Gerente';
@@ -26,6 +27,8 @@ jest.mock('../pages/Dashboard/Persona', () => () => <div>Dashboard persona</div>
 jest.mock('../pages/Dashboard/Subsidiary', () => () => <div>Dashboard filial</div>);
 jest.mock('../pages/Dashboard/Time', () => () => <div>Dashboard time</div>);
 jest.mock('../pages/Dashboard/Menu', () => () => <div>Menu de dashboards</div>);
+jest.mock('../pages/Finances/Dashboard', () => () => <div>Dashboard financeiro</div>);
+jest.mock('../pages/Finances/Banlance', () => () => <div>Caixa</div>);
 
 const OFFICES = ['Administrador', 'Gerente', 'Presidente', 'Diretor', 'Coordenador', 'Corretor'];
 const PAGES = [
@@ -36,7 +39,10 @@ const PAGES = [
   ['/dashboard/menu', 'Menu de dashboards'],
 ];
 
-afterEach(() => delete process.env.REACT_APP_DASHBOARD_ENABLED);
+afterEach(() => {
+  delete process.env.REACT_APP_DASHBOARD_ENABLED;
+  delete process.env.REACT_APP_FINANCE_ENABLED;
+});
 
 const openRoute = (as: string, path: string) => {
   mockOffice = as;
@@ -112,5 +118,46 @@ describe('dashboard link in the header', () => {
     mockOffice = 'Gerente';
 
     inRouter(<Header />).getByText('Dashboard');
+  });
+});
+
+describe('dashboard of the finances', () => {
+  beforeEach(() => {
+    process.env.REACT_APP_FINANCE_ENABLED = 'true';
+  });
+
+  it('sends to the finances menu while the dashboards are off', () => {
+    const { screen, pathname } = openRoute('Gerente', '/financeiro/dashboard');
+
+    expect(screen.queryByText('Dashboard financeiro')).toBeNull();
+    expect(pathname()).toBe('/financeiro/menu');
+  });
+
+  it('opens when the dashboards are on', () => {
+    process.env.REACT_APP_DASHBOARD_ENABLED = 'true';
+    const { screen, pathname } = openRoute('Gerente', '/financeiro/dashboard');
+
+    screen.getByText('Dashboard financeiro');
+    expect(pathname()).toBe('/financeiro/dashboard');
+  });
+
+  it('does not touch the other finances pages while the dashboards are off', () => {
+    const { screen, pathname } = openRoute('Gerente', '/financeiro/caixa');
+
+    screen.getByText('Caixa');
+    expect(pathname()).toBe('/financeiro/caixa');
+  });
+
+  it('hides the dashboard option of the finances menu while they are off', () => {
+    mockOffice = 'Gerente';
+
+    expect(inRouter(<MenuFinances />).queryByText('Dashboard')).toBeNull();
+  });
+
+  it('shows the dashboard option of the finances menu when they are on', () => {
+    process.env.REACT_APP_DASHBOARD_ENABLED = 'true';
+    mockOffice = 'Gerente';
+
+    inRouter(<MenuFinances />).getByText('Dashboard');
   });
 });
